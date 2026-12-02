@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MiniSearch</title>
+<style>
+body{margin:0;background:#0d1117;color:#e6edf3;font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;line-height:1.6}
+main{max-width:860px;margin:0 auto;padding:48px 24px}
+h1{font-size:2rem;margin:0 0 8px}
+.desc{color:#9da7b3;font-size:1.1rem;margin:0 0 8px}
+.forknote{background:#1c2129;border:1px solid #30363d;border-radius:8px;padding:10px 14px;color:#9da7b3;font-size:.9rem;margin:16px 0}
+.forknote a{color:#6ea8fe}
+article{background:#161b22;border:1px solid #30363d;border-radius:10px;padding:24px 28px;margin-top:20px}
+article h1,article h2,article h3{margin-top:1.2em}
+article a{color:#6ea8fe}
+article img{max-width:100%}
+article pre{background:#0d1117;padding:12px;border-radius:8px;overflow-x:auto}
+article code{background:#1c2129;padding:2px 6px;border-radius:4px;font-size:.9em}
+article pre code{background:none;padding:0}
+footer{margin-top:28px;font-size:.95rem}
+footer a{color:#6ea8fe;text-decoration:none;border:1px solid #30363d;border-radius:8px;padding:10px 16px;display:inline-block}
+</style></head><body><main>
+<h1>MiniSearch</h1>
+<p class="desc">Minimalist web-searching platform with an AI assistant that runs directly from y</p>
+<div class="forknote">This is a fork of <a href="https://github.com/felladrin/MiniSearch">felladrin/MiniSearch</a>, kept for reference and contributions. It is not an original project.</div>
+<article><div align="center">
+  <a href="https://felladrin-minisearch.hf.space" rel="nofollow">
+    <img src="client/public/favicon.png" alt="MiniSearch logo" width="76" height="76" style="max-width: 100%; height: auto; max-height: 76px;">
+  </a>
+  <h1>MiniSearch</h1>
+  <p><strong>Private AI search that runs in your browser.</strong></p>
+  <p>
+    <a href="https://felladrin-minisearch.hf.space" rel="nofollow"><img alt="Live Demo" src="https://camo.githubusercontent.com/a9a293227da9479099a86d951317769ff416f42fc7ba1c70e8f454c8e49f7822/68747470733a2f2f696d672e736869656c64732e696f2f62616467652f4c6976655f44656d6f2d48756767696e675f466163652d4646443231453f6c6f676f3d68756767696e6766616365" data-canonical-src="https://img.shields.io/badge/Live_Demo-Hugging_Face-FFD21E?logo=huggingface" style="max-width: 100%;"></a>
+    <a href="https://github.com/felladrin/MiniSearch/actions/workflows/ci.yml"><img alt="CI status" src="https://github.com/felladrin/MiniSearch/actions/workflows/ci.yml/badge.svg" style="max-width: 100%;"></a>
+    <a href="https://github.com/felladrin/MiniSearch/pkgs/container/minisearch"><img alt="Docker image" src="https://camo.githubusercontent.com/9fcb4ca6ad49216d6109636011d4d4ac879d6be0d3930b5ebef9f64e5e9500ad/68747470733a2f2f696d672e736869656c64732e696f2f62616467652f676863722e696f2d66656c6c616472696e2532466d696e697365617263682d3234393645443f6c6f676f3d646f636b6572266c6f676f436f6c6f723d7768697465" data-canonical-src="https://img.shields.io/badge/ghcr.io-felladrin%2Fminisearch-2496ED?logo=docker&amp;logoColor=white" style="max-width: 100%;"></a>
+    <a href="license.txt"><img alt="License" src="https://camo.githubusercontent.com/5ffd4a8e250e1f574a6b62192078bd6c77841e46737de0c269f2ee09691ea837/68747470733a2f2f696d672e736869656c64732e696f2f6769746875622f6c6963656e73652f66656c6c616472696e2f4d696e69536561726368" data-canonical-src="https://img.shields.io/github/license/felladrin/MiniSearch" style="max-width: 100%;"></a>
+    <a href="https://github.com/felladrin/MiniSearch/stargazers"><img alt="GitHub stars" src="https://camo.githubusercontent.com/64936725d0e6955b5ddcf552db3d5113759e3f3a7de3d3c9e26593cd195ae42f/68747470733a2f2f696d672e736869656c64732e696f2f6769746875622f73746172732f66656c6c616472696e2f4d696e695365617263683f7374796c653d666c6174266c6f676f3d676974687562" data-canonical-src="https://img.shields.io/github/stars/felladrin/MiniSearch?style=flat&amp;logo=github" style="max-width: 100%;"></a>
+  </p>
+  <a target="_blank" rel="noopener noreferrer" href="https://github.com/user-attachments/assets/f8d72a8e-a725-42e9-9358-e6ebade2acb2"><img src="https://github.com/user-attachments/assets/f8d72a8e-a725-42e9-9358-e6ebade2acb2" alt="MiniSearch answering a query: an AI response with citations above the search results" width="720" style="max-width: 100%;"></a>
+</div>
+<h2>About</h2>
+<p>MiniSearch is a self-hosted search engine with an AI assistant.</p>
+<p>The AI can run entirely inside your browser tab, on GPU or CPU, so a working setup needs no API key, no separate inference server, and no third party seeing your queries. Web results come from a bundled <a href="https://github.com/searxng/searxng">SearXNG</a> metasearch instance, are reranked locally, and the whole thing ships as a single Docker container.</p>
+<h2>Features</h2>
+<ul>
+<li><strong>Private by design.</strong> No tracking, no telemetry, no accounts. Search history, cached results, and chats are stored in your browser and never leave your machine.</li>
+<li><strong>AI in your browser.</strong> Pick from several curated models that run on WebGPU where available and on CPU elsewhere. Models are downloaded once and cached by the browser.</li>
+<li><strong>Any backend you like.</strong> Connect an OpenAI-compatible API (Ollama, LM Studio, vLLM, llama.cpp server, or a hosted provider), use the crowdsourced AI Horde, or let the server proxy your own API without exposing its key.</li>
+<li><strong>A real search pipeline.</strong> Text and image results aggregated by SearXNG, reranked locally by a cross-encoder model, cached, and rate-limited; all inside the container.</li>
+<li><strong>Answers you can verify.</strong> Responses cite the sources they draw from, support follow-up questions with conversation memory, reveal the model's reasoning on demand, and can be read aloud.</li>
+<li><strong>Local history and analytics.</strong> Fuzzy-searchable history with pinning and full-session restore, plus usage statistics and an activity heatmap. Retention is configurable, and storage stays in the browser.</li>
+<li><strong>Fits your workflow.</strong> Set it as your browser's default search engine, trigger it from Raycast, embed it in your own pages, and optionally protect your instance with access keys.</li>
+</ul>
+<h2>Quick start</h2>
+<p>Run the published image:</p>
+<div class="highlight highlight-source-shell"><pre class="notranslate">docker run -p 7860:7860 ghcr.io/felladrin/minisearch</pre></div>
+<p>Then open <a href="http://localhost:7860" rel="nofollow">http://localhost:7860</a> and start searching.</p>
+<details>
+<summary>Pin to a specific build</summary>
+<p><code class="notranslate">latest</code> moves on every release, so it changes under you. To stay on a known-good build, pin the digest, which always identifies the same image:</p>
+<div class="highlight highlight-source-shell"><pre class="notranslate">docker inspect --format <span class="pl-s"><span class="pl-pds">'</span>{{index .RepoDigests 0}}<span class="pl-pds">'</span></span> ghcr.io/felladrin/minisearch:latest
+docker run -p 7860:7860 ghcr.io/felladrin/minisearch@sha256:1a2b3c...</pre></div>
+<p>The version the running instance reports (in the menu, and under <code class="notranslate">build</code> on <code class="notranslate">/status</code>) tells you which commit it was built from.</p>
+<p>Images carry provenance and SBOM attestations, which you can inspect with:</p>
+<div class="highlight highlight-source-shell"><pre class="notranslate">docker buildx imagetools inspect ghcr.io/felladrin/minisearch:latest</pre></div>
+</details>
+<details>
+<summary>Use Docker Compose</summary>
+<p>Add the service to your <code class="notranslate">docker-compose.yml</code>:</p>
+<div class="highlight highlight-source-yaml"><pre class="notranslate"><span class="pl-ent">services</span>:
+  <span class="pl-ent">minisearch</span>:
+    <span class="pl-ent">image</span>: <span class="pl-s">ghcr.io/felladrin/minisearch:latest</span>
+    <span class="pl-ent">ports</span>:
+      - <span class="pl-s"><span class="pl-pds">"</span>7860:7860<span class="pl-pds">"</span></span></pre></div>
+</details>
+<details>
+<summary>Build from source</summary>
+<div class="highlight highlight-source-shell"><pre class="notranslate">git clone https://github.com/felladrin/MiniSearch.git
+<span class="pl-c1">cd</span> MiniSearch
+docker compose -f docker-compose.production.yml up --build</pre></div>
+</details>
+<details>
+<summary>Host it on Hugging Face</summary>
+<p><a href="https://huggingface.co/spaces/Felladrin/MiniSearch?duplicate=true" rel="nofollow">Duplicate the Space</a> to get your own hosted instance, no server required. Environment variables can be set in the Space settings.</p>
+</details>
+<h2>How it works</h2>
+
+<themed-picture data-catalyst-inline="true"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/diagrams/how-it-works-overview-dark.svg">
+  <img alt="The search UI, IndexedDB and the in-browser model run in your browser. The app server, SearXNG and the reranker run in the Docker container. SearXNG asks the search engines on the web, and the browser can call a remote AI API instead of the in-browser model." src="docs/diagrams/how-it-works-overview-light.svg">
+</picture></themed-picture>
+<details>
+<summary>Follow one search from the query to the answer</summary>
+<themed-picture data-catalyst-inline="true"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/diagrams/how-it-works-flow-dark.svg">
+  <img alt="Sequence of one search: the browser misses its cache and calls the app server, which asks SearXNG, which asks each search engine. The reranker orders the merged results, the browser caches them, and the in-browser model writes a cited answer that is saved to history." src="docs/diagrams/how-it-works-flow-light.svg">
+</picture></themed-picture>
+</details>
+<p>Your query goes to the app server, which asks the bundled SearXNG instance to aggregate results from multiple search engines. The server reranks them with a small cross-encoder model before returning them, and the browser caches them locally. If the AI response is enabled, the assistant reads the top results and writes a cited answer, either with a model running in your browser or through the backend you configured. The full picture is in <a href="docs/overview.md">docs/overview.md</a>.</p>
+<h2>Configuration</h2>
+<p>MiniSearch works out-of-the-box, but you can customize it if you want. More details at <a href="docs/configuration.md">docs/configuration.md</a>.</p>
+<h2>FAQ</h2>
+<details>
+<summary>How do I make it my browser's default search engine?</summary>
+<p>Add a custom search engine in your browser settings using the pattern <code class="notranslate">http://localhost:7860/?q=%s</code>, replacing the host with your instance's address. Your search term replaces <code class="notranslate">%s</code>.</p>
+</details>
+<details>
+<summary>How do I search from Raycast?</summary>
+<p>Add <a href="https://ray.so/quicklinks/shared?quicklinks=%7B%22link%22:%22https:%5C/%5C/felladrin-minisearch.hf.space%5C/?q%3D%7BQuery%7D%22,%22name%22:%22MiniSearch%22%7D" rel="nofollow">this Quicklink</a> to Raycast, and edit it to point to your own instance if you have one.</p>
+</details>
+<details>
+<summary>Can I use my own models through an OpenAI-compatible API?</summary>
+<p>Yes. Open the menu, set "AI Processing Location" to <code class="notranslate">Remote server (OpenAI-compatible API)</code>, then fill in the base URL, and optionally an API key and a model name. If the model is left blank, it is picked from the ones the API lists.</p>
+</details>
+<details>
+<summary>Can others use my instance with my API key without seeing it?</summary>
+<p>Yes. Configure the <code class="notranslate">INTERNAL_OPENAI_COMPATIBLE_API_*</code> variables from the <a href="#configuration">Configuration</a> table and restart the container. A new option with the name you chose appears in the "AI Processing Location" menu, and the key stays on the server.</p>
+</details>
+<h2>Contributing</h2>
+<p>See the <a href=".github/CONTRIBUTING.md">Contributing Guidelines</a>, <a href=".github/CODE_OF_CONDUCT.md">Code of Conduct</a>, and <a href=".github/SECURITY.md">Security Policy</a>.</p>
+<h2>Releases</h2>
+<p><a href="https://github.com/felladrin/MiniSearch/releases">Each release</a> is cut with a CalVer tag (<code class="notranslate">YYYY.M.D</code>). Notable changes are documented in the <a href="changelog.md">Changelog</a>.</p>
+<h2>License</h2>
+<p><a href="license.txt">Apache License 2.0</a></p></article>
+<footer><a href="https://github.com/ZiadtahaM/MiniSearch">View on GitHub</a></footer>
+</main></body></html>
